@@ -131,16 +131,16 @@ def run(platform,fresh=False,record=0):
         messages=AppMessageService(watch)
         for digital in [0,1]:
             start=len(logs)
-            messages.send_message(APP,{1:Int32(digital),2:Int32(1)})
+            messages.send_message(APP,{1:Int32(digital)})
             time.sleep(1)
-            assert any('Face settings digital='+str(digital)+' calm=1' in line for line in logs[start:]), 'Settings not applied'
+            assert any('Face settings digital='+str(digital) in line for line in logs[start:]), 'Settings not applied'
             grab('clock-'+str(digital),(10,8,20))
         start=len(logs)
         watch.send_packet(AppRunState(data=AppRunStateStop(uuid=APP)))
         time.sleep(.5)
         watch.send_packet(AppRunState(data=AppRunStateStart(uuid=APP)))
         time.sleep(1)
-        assert any('Face settings digital=1 calm=1' in line for line in logs[start:]), 'Settings not persisted'
+        assert any('Face settings digital=1' in line for line in logs[start:]), 'Settings not persisted'
         grab('settings-restarted',(10,8,20))
         report={'platform':platform,'pbwSHA256':installed_sha,
                 'settingsAppliedAndPersisted':True,'capturedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),

@@ -35,9 +35,8 @@ Orchid Clock has no standalone Pebble Appstore listing. The orchid design is
 also one of the options in the separate
 [Flower Clocks](https://apps.repebble.com/080beb8c62d7416daa2d820e) face.
 
-The source here is version 1.0.2. `release/` holds the 1.0.0 and 1.0.1 PBWs
-with source ZIPs and SHA-256 checksums; 1.0.1 has no digital clock. To get
-1.0.2, build it from source.
+The source here is version 1.0.2. Installable packages are not tracked in this
+repository. Build from source to get a PBW for this version.
 
 ## Build and test
 
@@ -68,8 +67,8 @@ python test/independent.py
 Packaging expects reports for all six platforms from the same PBW. The
 captures check installation, changing time, natural noon and midnight
 rollovers, and one-second updates. [evidence/](evidence/) holds the reports
-and screenshots. Build logs in earlier commits contain absolute paths from the
-original build machine.
+and screenshots, with separate results for 1.0.1 and 1.0.2. These are historical
+captures; they do not validate later source changes.
 
 ## How the port works
 

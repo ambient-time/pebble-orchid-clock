@@ -1,7 +1,7 @@
 // Copyright 2026 Luke Steuber. MIT License.
 #pragma once
-// Private to this standalone face; keys remain stable across updates.
-static bool s_digital=DEFAULT_DIGITAL, s_calm=false;
+// Private to this standalone face; DIGITAL stays at key 1. Retired key 2 is ignored.
+static bool s_digital=DEFAULT_DIGITAL;
 static void settings_changed(void);
 static void settings_receive(DictionaryIterator *iter,void *context){
   (void)context;
@@ -9,19 +9,14 @@ static void settings_receive(DictionaryIterator *iter,void *context){
   if(value && value->length==4 && (value->type==TUPLE_INT || value->type==TUPLE_UINT) && value->value->int32>=0 && value->value->int32<=1){
     s_digital=value->value->int32;persist_write_bool(1,s_digital);
   }
-  value=dict_find(iter,2);
-  if(value && value->length==4 && (value->type==TUPLE_INT || value->type==TUPLE_UINT) && value->value->int32>=0 && value->value->int32<=1){
-    s_calm=value->value->int32;persist_write_bool(2,s_calm);
-  }
-  APP_LOG(APP_LOG_LEVEL_INFO,"Face settings digital=%d calm=%d",s_digital,s_calm);
+  APP_LOG(APP_LOG_LEVEL_INFO,"Face settings digital=%d",s_digital);
   settings_changed();
 }
 static void settings_init(void){
   if(persist_exists(1))s_digital=persist_read_bool(1);
-  if(persist_exists(2))s_calm=persist_read_bool(2);
   app_message_register_inbox_received(settings_receive);
   app_message_open(64,64);
-  APP_LOG(APP_LOG_LEVEL_INFO,"Face settings digital=%d calm=%d",s_digital,s_calm);
+  APP_LOG(APP_LOG_LEVEL_INFO,"Face settings digital=%d",s_digital);
 }
 static void digital_draw(GContext *ctx,GRect bounds,struct tm *now,GColor color){
   if(!s_digital)return;

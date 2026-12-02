@@ -29,7 +29,7 @@ def main():
         assert info['versionLabel']==source['version']
         assert info['watchapp']['watchface'] is True
         assert info['companyName']=='Luke Steuber'
-        assert info['capabilities']==['configurable'] and info['appKeys']=={'DIGITAL':1,'CALM':2}
+        assert info['capabilities']==['configurable'] and info['appKeys']=={'DIGITAL':1}
         assert set(info['targetPlatforms'])==TARGETS
         for platform in sorted(TARGETS):
             manifest=json.loads(z.read(platform+'/manifest.json'))

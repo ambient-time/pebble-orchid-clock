@@ -25,8 +25,7 @@
       "watchface": true
     },
     "messageKeys": {
-      "DIGITAL": 1,
-      "CALM": 2
+      "DIGITAL": 1
     },
     "resources": {
       "media": [
