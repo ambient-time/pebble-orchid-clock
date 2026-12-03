@@ -33,7 +33,7 @@ times of 2 to 32 milliseconds and at least 60,368 bytes of free heap. There
 is no independent source-archive build report for 1.0.2 here.
 
 These reports describe the PBWs identified by their recorded hashes. They
-do not validate later source changes, including removal of the unused setting.
+do not validate later source changes.
 
 Emulator captures show the native renderer. They do not measure battery use
 or establish whether the minute spots are readable on a physical watch.
